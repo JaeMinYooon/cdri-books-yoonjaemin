@@ -1,4 +1,5 @@
 import { Outlet, ScrollRestoration } from 'react-router'
+import { getScrollKey } from '../utils/navigation'
 import { Header } from './Header'
 
 export function Layout() {
@@ -8,7 +9,7 @@ export function Layout() {
       <main className="mx-auto max-w-[992px] px-4 pt-20 pb-24 max-md:pt-8">
         <Outlet />
       </main>
-      <ScrollRestoration />
+      <ScrollRestoration getKey={getScrollKey} />
     </>
   )
 }
