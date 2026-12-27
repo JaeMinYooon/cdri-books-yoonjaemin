@@ -57,7 +57,7 @@ function BookSummary({ book, detailButton }: BookViewProps) {
     <div className="flex h-[99px] items-center pr-4 pl-12 max-md:h-auto max-md:flex-wrap max-md:gap-3 max-md:px-0 max-md:py-4">
       <BookCover book={book} size="sm" />
       <div className="ml-12 flex min-w-0 flex-1 items-center gap-4 max-md:ml-0 max-md:flex-col max-md:items-start max-md:gap-1">
-        <h3 className="max-w-full truncate text-title3">{book.title}</h3>
+        <h2 className="max-w-full truncate text-title3">{book.title}</h2>
         <p className="max-w-[40%] shrink-0 truncate text-body2 text-text-secondary max-md:max-w-full">
           {book.authors.join(', ')}
         </p>
@@ -83,10 +83,10 @@ function BookDetail({ book, detailButton }: BookViewProps) {
       <BookCover book={book} size="lg" />
       <div className="mt-5 ml-8 max-w-[360px] min-w-0 flex-1 max-md:mt-0 max-md:ml-0">
         <div className="flex items-center gap-4">
-          <h3 className="text-title3">{book.title}</h3>
+          <h2 className="text-title3">{book.title}</h2>
           <p className="max-w-[45%] shrink-0 truncate text-body2 text-text-subtitle">{book.authors.join(', ')}</p>
         </div>
-        <h4 className="mt-4 text-body2 leading-[26px] font-bold">책 소개</h4>
+        <h3 className="mt-4 text-body2 leading-[26px] font-bold">책 소개</h3>
         <p className="mt-3 text-small whitespace-pre-line">{book.contents || '등록된 책 소개가 없습니다.'}</p>
       </div>
       <div className="mt-0.5 ml-auto flex w-60 shrink-0 flex-col items-end max-md:ml-0 max-md:w-full">

@@ -12,7 +12,7 @@ async function search(user: UserEvent, keyword: string) {
   await user.type(input, `${keyword}{Enter}`)
 }
 
-const getTitles = () => screen.queryAllByRole('heading', { level: 3 }).map((title) => title.textContent)
+const getTitles = () => screen.queryAllByRole('heading', { level: 2 }).map((title) => title.textContent)
 
 describe('도서 검색', () => {
   it('Enter를 눌러야 검색하고, 결과 10개와 총 개수를 보여준다', async () => {
