@@ -1,5 +1,5 @@
 import { useCallback, type ReactNode } from 'react'
-import { PAGE_SIZE } from '../api/books'
+import { getSearchErrorMessage, PAGE_SIZE } from '../api/books'
 import { BookList } from '../components/BookList'
 import { BookListSkeleton } from '../components/BookListSkeleton'
 import { Button } from '../components/Button'
@@ -40,6 +40,7 @@ function SearchResult() {
   const { query, target } = useSearchCondition()
   const {
     data,
+    error,
     isLoading,
     isError,
     isFetchNextPageError,
@@ -68,7 +69,7 @@ function SearchResult() {
 
       {isError && !data && (
         <StatusMessage>
-          검색 결과를 불러오지 못했습니다.
+          {getSearchErrorMessage(error)}
           <Button className="px-5" onClick={() => refetch()}>
             다시 시도
           </Button>
@@ -82,7 +83,7 @@ function SearchResult() {
           <BookList books={books} />
           {isFetchNextPageError ? (
             <StatusMessage>
-              다음 결과를 불러오지 못했습니다.
+              {getSearchErrorMessage(error)}
               <Button className="px-5" onClick={() => fetchNextPage()}>
                 다시 시도
               </Button>
