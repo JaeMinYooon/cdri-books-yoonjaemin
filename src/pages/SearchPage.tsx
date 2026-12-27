@@ -1,5 +1,7 @@
 import { useCallback, type ReactNode } from 'react'
+import { PAGE_SIZE } from '../api/books'
 import { BookList } from '../components/BookList'
+import { BookListSkeleton } from '../components/BookListSkeleton'
 import { Button } from '../components/Button'
 import { DetailSearch } from '../components/DetailSearch'
 import { EmptyState } from '../components/EmptyState'
@@ -56,9 +58,13 @@ function SearchResult() {
 
   return (
     <section aria-label="검색 결과" className="mt-6">
-      <ResultCount label="도서 검색 결과" count={data?.totalCount ?? 0} />
+      <ResultCount label="도서 검색 결과" count={data?.totalCount ?? 0} isLoading={isLoading} />
 
-      {isLoading && <StatusMessage>검색 중입니다…</StatusMessage>}
+      {isLoading && (
+        <div className="mt-9">
+          <BookListSkeleton count={PAGE_SIZE} label="검색 중입니다." />
+        </div>
+      )}
 
       {isError && !data && (
         <StatusMessage>
@@ -85,7 +91,7 @@ function SearchResult() {
             // 응답이 올 때마다 다시 마운트되어, 화면이 다 안 찼으면 이어서 다음 페이지를 요청한다
             hasNextPage && !isFetchingNextPage && <InfiniteScrollTrigger onReach={handleReachEnd} />
           )}
-          {isFetchingNextPage && <StatusMessage>불러오는 중입니다…</StatusMessage>}
+          {isFetchingNextPage && <BookListSkeleton count={3} label="다음 결과를 불러오는 중입니다." />}
         </div>
       )}
     </section>
