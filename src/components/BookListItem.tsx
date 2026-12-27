@@ -1,23 +1,28 @@
-import { memo, useState, type ReactNode } from 'react'
+import { memo, type ReactNode } from 'react'
 import chevronIcon from '../assets/icon-chevron.svg'
+import { useExpandedBooksStore } from '../stores/expandedBooks'
 import type { Book } from '../types/book'
-import { formatPrice, getDisplayPrice, hasDiscount } from '../utils/book'
+import { formatPrice, getBookId, getDisplayPrice, hasDiscount } from '../utils/book'
 import { BookCover } from './BookCover'
 import { Button, LinkButton } from './Button'
 
 interface BookListItemProps {
   book: Book
+  /** 같은 책이라도 목록마다 펼침 상태를 따로 갖게 하는 구분값 */
+  listKey: string
 }
 
 // 다음 페이지가 붙을 때 이미 그려진 항목은 다시 렌더링하지 않는다
-export const BookListItem = memo(function BookListItem({ book }: BookListItemProps) {
-  const [isOpen, setIsOpen] = useState(false)
+export const BookListItem = memo(function BookListItem({ book, listKey }: BookListItemProps) {
+  const expandedId = `${listKey}:${getBookId(book)}`
+  const isOpen = useExpandedBooksStore(({ ids }) => ids.includes(expandedId))
+  const toggle = useExpandedBooksStore((state) => state.toggle)
 
   const detailButton = (
     <Button
       variant="gray"
       aria-expanded={isOpen}
-      onClick={() => setIsOpen((prev) => !prev)}
+      onClick={() => toggle(expandedId)}
       className="w-[115px] gap-[5px] max-md:w-24 max-md:text-body2"
     >
       상세보기
